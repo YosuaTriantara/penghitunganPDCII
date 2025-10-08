@@ -12,7 +12,6 @@ interface TeamData {
 export default function TeamPointsChart() {
   const [dataSD, setDataSD] = useState<TeamData[]>([]);
   const [dataSMP, setDataSMP] = useState<TeamData[]>([]);
-  const [dataSMA, setDataSMA] = useState<TeamData[]>([]);
 
   useEffect(() => {
     async function fetchData() {
@@ -22,7 +21,6 @@ export default function TeamPointsChart() {
 
         const dataSD = new Map<string, TeamData>();
         const dataSMP = new Map<string, TeamData>();
-        const dataSMA = new Map<string, TeamData>();
 
         result.values.slice(1).forEach(([, team, Tingkat, , totalPoints]: string[]) => {
           const formattedData: TeamData = { name: team, Tingkat, points: parseInt(totalPoints, 10) || 0 };
@@ -31,14 +29,11 @@ export default function TeamPointsChart() {
             dataSD.set(team, formattedData);
           } else if (Tingkat === "SMP") {
             dataSMP.set(team, formattedData);
-          } else if (Tingkat === "SMA") {
-            dataSMA.set(team, formattedData);
-          }
+          } 
         });
 
         setDataSD(Array.from(dataSD.values()));
         setDataSMP(Array.from(dataSMP.values()));
-        setDataSMA(Array.from(dataSMA.values()));
       } catch (error) {
         console.error("Error fetching data: ", error);
       }
@@ -48,12 +43,11 @@ export default function TeamPointsChart() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6 space-y-8">
-      <h1 className="text-3xl font-bold text-gray-800">Perolehan Nilai Supporter LKBB Bramasta 2.0</h1>
+      <h1 className="text-3xl font-bold text-gray-800">Perolehan Nilai Supporter LKBB Keris Cup </h1>
 
       {[
         { title: "SD", data: dataSD },
         { title: "SMP", data: dataSMP },
-        { title: "SMA", data: dataSMA },
       ].map(({ title, data }) => (
         <div key={title} className="w-full max-w-4xl bg-white shadow-lg rounded-lg p-4">
           <h2 className="text-xl font-semibold text-gray-700 mb-2">Tingkat {title}</h2>
